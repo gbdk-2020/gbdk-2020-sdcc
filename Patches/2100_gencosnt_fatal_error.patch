@@ -1,0 +1,26 @@
+Index: sdcc/src/SDCCopt.c
+===================================================================
+--- sdcc/src/SDCCopt.c	(revision 16705)
++++ sdcc/src/SDCCopt.c	(working copy)
+@@ -2063,7 +2063,6 @@
+             prereqv->reqv = newreqv;
+         }
+     }
+-  ic->result = NULL;
+ 
+   if (volLeft || volRight)
+     {
+@@ -2075,11 +2074,13 @@
+         ic->left = NULL;
+       if (!volRight)
+         ic->right = NULL;
++      ic->result = NULL;
+     }
+   else
+     {
+       /* nothing is volatile, eliminate the iCode */
+       unsetDefsAndUses (ic);
++      ic->result = NULL;
+       remiCodeFromeBBlock (ebbs[i], ic);
+       /* for the left & right remove the usage */
+       if (IS_SYMOP (ic->left) && OP_SYMBOL (ic->left)->isstrlit)
